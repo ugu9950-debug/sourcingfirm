@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>헤드헌팅 채용 공고</title>
+<link rel="stylesheet" href="assets/portal.css"></head><body><header><nav><b>SHINSUNG</b><span>채용 파트너 포털</span></nav></header><main>
+<section class="hero"><small>RECRUITING PARTNERS</small><h1 id="heroTitle">헤드헌팅 채용 공고</h1><p id="partnerGreeting" hidden></p></section>
+<section id="board"><p class="meta" id="stamp"></p><div class="box notice" id="notice" hidden></div><section class="section"><h2>포지션 목록 <small id="count"></small></h2><div class="row"><input id="search" aria-label="공고 검색" placeholder="공고명 검색"><select id="filter" aria-label="추천 상태"><option>전체 상태</option><option>추천 가능</option><option>일시중단</option><option>마감</option></select></div><div id="jobs"></div></section><section class="section" id="partnerFaq" hidden><h2>자주 묻는 질문</h2><div id="faq"></div></section></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="assets/board.js"></script>
+<script>
+render();
+loadData().then(next=>{
+  data=next;loadState='ready';
+  document.title=el('heroTitle').textContent=data.portalTitle||defaultTitle;
+  const greeting=el('partnerGreeting');
+  greeting.textContent=data.greeting;greeting.hidden=!data.greeting;
+  el('partnerFaq').hidden=!data.faq.length;
+}).catch(()=>{loadState='error'}).finally(render);
+</script></body></html>

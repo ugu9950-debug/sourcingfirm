@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>신성통상 | 채용 파트너 포털 관리</title>
+<link rel="stylesheet" href="assets/portal.css"></head><body class="admin-page"><header><nav><b>SHINSUNG</b><span>채용 파트너 포털</span><button id="addJob" class="primary admin-only">＋ 새 공고 등록</button><span id="who" class="admin-only"></span><button id="logout" type="button" class="admin-only">로그아웃</button></nav></header><main>
+<section class="hero"><small>RECRUITING PARTNERS</small><h1>헤드헌팅 채용 공고 등록</h1></section>
+
+<section id="login" class="box section"><h3>담당자 로그인</h3>
+  <form id="loginForm"><label class="field">이메일<input id="loginEmail" type="email" autocomplete="username" required></label><label class="field">비밀번호<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="primary" id="loginButton">로그인</button><p id="loginError" class="box error" role="alert" hidden></p></form>
+</section>
+
+<section id="board" class="admin-only"><p class="meta" id="stamp"></p><div class="box notice" id="notice" hidden></div><section class="section"><h2>포지션 목록 <small id="count"></small> <small id="orderFeedback" role="status"></small></h2><div class="row"><input id="search" aria-label="공고 검색" placeholder="공고명 검색"><select id="filter" aria-label="추천 상태"><option>전체 상태</option><option>추천 가능</option><option>일시중단</option><option>마감</option></select></div><div id="jobs"></div></section><section class="section" id="partnerFaq" hidden><h2>자주 묻는 질문</h2><div id="faq"></div></section></section>
+
+<section id="admin" class="section admin-only">
+<div id="editorPage" class="box"><button type="button" id="backList">← 공고 목록</button><h2 id="editorTitle">공고 등록 · 수정</h2><select id="pick" aria-label="편집할 공고"></select><form id="jobform"><section class="box"><h3>공고 이미지</h3><p>파트너가 공고를 펼치면 업로드한 포스터가 표시됩니다.</p><label class="field">이미지 등록 · 교체 (필수)<input id="poster" type="file" accept="image/png,image/jpeg,image/webp"></label><img id="preview" class="poster" alt="등록할 포스터" hidden><button id="removePoster" type="button" hidden>이미지 해제</button><p id="imgStatus" role="status"></p></section><div class="grid" id="fields"></div><div class="bar"><button class="primary" id="saveJob">공고 저장</button><button type="button" id="del">선택 공고 삭제</button></div></form></div>
+<form class="box" id="settings" novalidate><h3>파트너 페이지 안내 설정</h3><div class="grid"><label class="field wide">파트너 페이지 제목<input id="portalTitle" required></label><label class="field wide">파트너 페이지 본문<textarea id="greeting" rows="3" required></textarea></label><div class="bar"><button type="submit">제목 · 본문 저장</button></div></div></form><form class="box" id="noticeSettings"><h3>공지 · FAQ</h3><div class="grid"><label class="field wide">이번 주 공지<textarea id="memo"></textarea></label><label class="field wide">공통 FAQ <small>한 줄에 한 항목씩, 질문 | 답변 형식으로 입력하세요.</small><textarea id="questions" rows="5"></textarea></label></div><div class="bar"><button formnovalidate>공지 · FAQ 저장</button></div></form>
+<div class="box"><h3>파트너 공유</h3><p>파트너에게는 아래 링크를 공유하세요. 공고를 저장하면 바로 반영됩니다.</p><div class="share-link"><input id="partnerUrl" readonly aria-label="파트너 페이지 링크"><button type="button" id="copyUrl">링크 복사</button><a class="cta" id="openPartner" target="_blank" rel="noopener">파트너 화면 열기 ↗</a></div><div class="bar"><button type="button" id="weekly">메일 초안 만들기</button></div><div id="messagebox" hidden><label class="field">메일 제목<input id="mailSubject"></label><button type="button" id="copySubject">메일 제목 복사</button><label class="field">메일 본문<textarea aria-label="메일 초안" id="message" style="width:100%" rows="6"></textarea></label><button type="button" id="copyMessage">메일 본문 복사</button></div></div>
+<section class="box"><h3>데이터 백업 · 가져오기</h3>
+  <p>백업 파일(JSON)을 내려받아 보관할 수 있습니다. 이전에 쓰던 관리용 HTML이나 백업 파일을 가져오면 현재 공고와 설정이 그 파일 내용으로 바뀝니다.</p>
+  <div class="bar">
+    <button type="button" id="exportData">백업 내보내기</button>
+    <button type="button" id="chooseImport">파일 가져오기</button>
+    <input type="file" id="importData" accept=".json,.html,.htm" aria-label="공고 데이터 파일" hidden>
+  </div>
+  <p id="transferStatus" class="meta" role="status" hidden></p>
+</section>
+<details class="panel"><summary>비밀번호 변경</summary><form id="passwordForm" class="grid" style="margin-top:12px"><label class="field">새 비밀번호 (8자 이상)<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">새 비밀번호 확인<input id="newPassword2" type="password" autocomplete="new-password" minlength="8" required></label><div class="bar wide"><button type="submit">비밀번호 변경</button></div></form></details>
+<p id="status" role="status"></p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="assets/board.js"></script>
+<script src="assets/admin.js"></script>
+</body></html>
